@@ -3,7 +3,6 @@ import "./globals.css";
 import Navbar from "@/component/Navbar";
 import Footer from "@/component/Footer";
 
-
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -17,6 +16,12 @@ const geistMono = Geist_Mono({
 export const metadata = {
   title: "NanoURL- Your trusted URL shortner",
   description: "NanoURL helps you shorten your URL easily",
+  icons: {
+    icon: "/icon.png",
+  },
+  verification: {
+    google: "osjmkv8NHtT03QX9lkv7A3kntSD-0S_b0xyeYNYQyRg",
+  },
 };
 
 export default function RootLayout({ children }) {
@@ -26,10 +31,10 @@ export default function RootLayout({ children }) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <Navbar/>
+        <Navbar />
         {children}
-        <Footer/>
-        </body>
+        <Footer />
+      </body>
     </html>
   );
 }

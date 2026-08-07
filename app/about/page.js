@@ -20,7 +20,6 @@ export default function About() {
       {/* Mission */}
       <section className="max-w-6xl mx-auto px-6 py-10">
         <div className="grid md:grid-cols-3 gap-8">
-
           <div className="bg-white rounded-2xl shadow-md p-8">
             <h2 className="text-2xl font-semibold mb-3">⚡ Fast</h2>
             <p className="text-gray-600">
@@ -44,7 +43,6 @@ export default function About() {
               just a few clicks.
             </p>
           </div>
-
         </div>
       </section>
 

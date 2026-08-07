@@ -50,15 +50,12 @@ const Shortener = () => {
   return (
     <main className="min-h-screen bg-purple-50 flex items-center justify-center px-4">
       <div className="w-full max-w-2xl bg-white rounded-3xl shadow-xl border p-8 md:p-10">
-
         <div className="text-center mb-8">
           <div className="w-16 h-16 mx-auto rounded-full bg-purple-100 flex items-center justify-center">
             <FiLink className="text-3xl text-purple-600" />
           </div>
 
-          <h1 className="text-4xl font-bold mt-5">
-            Create a Short URL
-          </h1>
+          <h1 className="text-4xl font-bold mt-5">Create a Short URL</h1>
 
           <p className="text-gray-500 mt-3">
             Paste your long URL and create a clean, memorable link in seconds.
@@ -66,7 +63,6 @@ const Shortener = () => {
         </div>
 
         <div className="space-y-5">
-
           <input
             type="text"
             value={url}
@@ -89,18 +85,13 @@ const Shortener = () => {
           >
             Generate Short URL
           </button>
-
         </div>
 
         {generated && (
           <div className="mt-8 rounded-2xl bg-green-50 border border-green-200 p-5">
-
-            <h2 className="font-semibold text-lg">
-              🎉 Your Short URL
-            </h2>
+            <h2 className="font-semibold text-lg">🎉 Your Short URL</h2>
 
             <div className="mt-4 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
-
               <Link
                 href={generated}
                 target="_blank"
@@ -116,7 +107,6 @@ const Shortener = () => {
                 <FiCopy />
                 Copy
               </button>
-
             </div>
           </div>
         )}
