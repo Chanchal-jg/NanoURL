@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
+import toast from "react-hot-toast";
 import { FiLink, FiCopy } from "react-icons/fi";
 
 const Shortener = () => {
@@ -11,7 +11,7 @@ const Shortener = () => {
 
   const generate = async () => {
     if (!url || !shortUrl) {
-      alert("Please fill all the fields.");
+      toast.error("Please fill all the fields.");
       return;
     }
 
@@ -29,16 +29,18 @@ const Shortener = () => {
 
       const result = await response.json();
 
-      alert(result.message);
-
       if (result.success) {
+        toast.success(result.message);
+
         setGenerated(`${process.env.NEXT_PUBLIC_HOST}/${shortUrl}`);
         setUrl("");
         setShortUrl("");
+      } else {
+        toast.error(result.message);
       }
     } catch (error) {
       console.error(error);
-      alert("Something went wrong.");
+      toast.error("Something went wrong.");
     }
   };
 
@@ -92,13 +94,14 @@ const Shortener = () => {
             <h2 className="font-semibold text-lg">🎉 Your Short URL</h2>
 
             <div className="mt-4 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
-              <Link
+              <a
                 href={generated}
                 target="_blank"
+                rel="noopener noreferrer"
                 className="text-purple-600 font-medium break-all hover:underline"
               >
                 {generated}
-              </Link>
+              </a>
 
               <button
                 onClick={copyLink}
